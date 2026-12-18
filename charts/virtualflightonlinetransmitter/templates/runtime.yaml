@@ -13,6 +13,7 @@ spec:
     metadata:
       labels:
         {{- include "virtualflightonlinetransmitter.selectorLabels" . | nindent 8 }}
+        {{- include "virtualflightonlinetransmitter.partOfLabel" . | nindent 8 }}
       annotations:
         {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}

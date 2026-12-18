@@ -36,6 +36,7 @@ Common labels
 {{- define "virtualflightonlinetransmitter.labels" -}}
 helm.sh/chart: {{ include "virtualflightonlinetransmitter.chart" . }}
 {{ include "virtualflightonlinetransmitter.selectorLabels" . }}
+{{ include "virtualflightonlinetransmitter.partOfLabel" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
@@ -48,4 +49,16 @@ Selector labels
 {{- define "virtualflightonlinetransmitter.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "virtualflightonlinetransmitter.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end }}
+
+{{/*
+The app this belongs to, for coven's alerts (see docs/deploying-apps.md in omelette-gay/coven). By coven's convention
+it's the app's namespace. Not a selector label, as a Deployment's selector can't change
+*/}}
+{{- define "virtualflightonlinetransmitter.partOf" -}}
+virtualflightonlinetransmitter
+{{- end }}
+
+{{- define "virtualflightonlinetransmitter.partOfLabel" -}}
+app.kubernetes.io/part-of: {{ include "virtualflightonlinetransmitter.partOf" . }}
 {{- end }}
