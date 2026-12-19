@@ -1,4 +1,4 @@
-FROM php:8.5-apache@sha256:6ca5dd111f408dd41ed4e1a4084243ef4d546437e014ede5a63d9b31d0e3cc93
+FROM php:8.5-apache@sha256:5a8f5ee1cf2a7d60ea67723cc8447ac7932e894d3c36457e4df77feae9d5a579
 
 RUN a2enmod rewrite
 RUN pecl install apcu
